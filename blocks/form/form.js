@@ -5,6 +5,7 @@ async function createForm(formHref, submitHref) {
   const resp = await fetch(pathname);
   const json = await resp.json();
 
+  console.log(json);
   const form = document.createElement('form');
   form.dataset.action = submitHref;
 
@@ -79,13 +80,20 @@ async function handleSubmit(form) {
 
 export default async function decorate(block) {
   const links = [...block.querySelectorAll('a')].map((a) => a.href);
-  const formLink = links.find((link) => link.startsWith(window.location.origin) && link.endsWith('.json'));
-  const submitLink = links.find((link) => link !== formLink);
+  //const formLink = links.find((link) => link.startsWith(window.location.origin) && link.endsWith('.json'));
+  const formLink = "https://da-sc.adobeaem.workers.dev/live/rsankar09/nyldemo/forms/demo.json";
+  // const submitLink = links.find((link) => link !== formLink);
+  const submitLink = "https://da-sc.adobeaem.workers.dev/live/rsankar09/nyldemo/forms/demo.json";
+  console.log('inside');
+  //formLink= "https://da-sc.adobeaem.workers.dev/live/rsankar09/nyldemo/forms/demo.json";
+  console.log('form'+ formLink);
+  console.log('sub' + submitLink);
+  
   if (!formLink || !submitLink) return;
 
   const form = await createForm(formLink, submitLink);
   block.replaceChildren(form);
-
+  
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const valid = form.checkValidity();
