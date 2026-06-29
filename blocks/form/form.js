@@ -2,7 +2,7 @@ import createField from './form-fields.js';
 
 async function createForm(formHref, submitHref) {
   // const { pathname } = new URL(formHref).href;
-  const pathname = 'https://main--nyldemo--rsankar09.aem.live/docs/library/templates.json';
+  const pathname = 'https://main--nyldemo--rsankar09.aem.page/docs/library/templates.json';
   console.log('pathname',pathname)  
   const resp = await fetch(pathname);
   
