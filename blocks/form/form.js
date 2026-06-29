@@ -1,8 +1,11 @@
 import createField from './form-fields.js';
 
 async function createForm(formHref, submitHref) {
-  const { pathname } = new URL(formHref);
+  // const { pathname } = new URL(formHref).href;
+  const pathname = 'https://main--nyldemo--rsankar09.aem.page/docs/library/templates.json';
+  console.log('pathname',pathname)  
   const resp = await fetch(pathname);
+  
   const json = await resp.json();
 
   const form = document.createElement('form');
@@ -79,10 +82,15 @@ async function handleSubmit(form) {
 
 export default async function decorate(block) {
   const links = [...block.querySelectorAll('a')].map((a) => a.href);
-  const formLink = links.find((link) => link.startsWith(window.location.origin) && link.endsWith('.json'));
-  const submitLink = links.find((link) => link !== formLink);
-  if (!formLink || !submitLink) return;
+  const formLink = 'https://content.da.live/rsankar09/nyldemo/docs/library/templates.json';
+  // links.find((link) => link.startsWith(window.location.origin) && link.endsWith('.json'));
+  const submitLink = 'https://content.da.live/rsankar09/nyldemo/docs/library/templates.json';
+  //links.find((link) => link !== formLink);
 
+  console.log('formLink', formLink);
+  console.log('submitLink', submitLink);
+  if (!formLink || !submitLink) return;
+  console.log('inside');
   const form = await createForm(formLink, submitLink);
   block.replaceChildren(form);
 
